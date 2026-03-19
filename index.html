@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e0, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 95%;
+  max-width: 900px;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+}
+
+.start-btn {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  background: #ff66a3;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.scene {
+  display: none;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.scene.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.characters {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 20px 0;
+}
+
+.person {
+  width: 80px;
+  height: 150px;
+  position: relative;
+}
+
+.head {
+  width: 50px;
+  height: 50px;
+  background: #ffcc99;
+  border-radius: 50%;
+  margin: auto;
+}
+
+.body {
+  width: 40px;
+  height: 80px;
+  background: #ff99cc;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.hair-long {
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 50px;
+  height: 70px;
+  background: black;
+  border-radius: 30px;
+  z-index: -1;
+}
+
+.hair-short {
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 50px;
+  height: 40px;
+  background: black;
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.taller {
+  transform: scaleY(1.2);
+}
+
+.text {
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: #ff66a3;
+  width: 0%;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="start-screen" id="startScreen">
+  <h2>✨ A Story of 13 Years ✨</h2>
+  <button class="start-btn" onclick="startStory()">▶ Play Story</button>
+</div>
+
+<div id="story" style="display:none;">
+
+<div class="scene active">
+  <h2>It all started in KG...</h2>
+  <div class="characters">
+    <div class="person taller">
+      <div class="hair-short"></div>
+      <div class="head"></div>
+      <div class="body"></div>
+    </div>
+    <div class="person">
+      <div class="hair-long"></div>
+      <div class="head"></div>
+      <div class="body"></div>
+    </div>
+  </div>
+  <p class="text">You taught me how to spell "mango" 🥭</p>
+</div>
+
+<div class="scene">
+  <h2>School Days</h2>
+  <p class="text">Last bench, stupid jokes, and endless laughter 😂</p>
+</div>
+
+<div class="scene">
+  <h2>Little Moments</h2>
+  <p class="text">Washing hands together after lunch & giggling 💕</p>
+</div>
+
+<div class="scene">
+  <h2>Growing Up</h2>
+  <p class="text">You were always there for me 🤍</p>
+</div>
+
+<div class="scene">
+  <h2>You Shine</h2>
+  <p class="text">In a room full of people, you’re my star ✨</p>
+</div>
+
+<div class="scene">
+  <h2>Happy Birthday</h2>
+  <p class="text">To the most beautiful best friend 💖</p>
+</div>
+
+<div class="progress" id="progressBar"></div>
+
+</div>
+
+</div>
+
+<script>
+let current = 0;
+let scenes;
+let interval;
+
+function startStory() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('story').style.display = 'block';
+
+  scenes = document.querySelectorAll('.scene');
+  playScenes();
+}
+
+function playScenes() {
+  interval = setInterval(() => {
+    scenes[current].classList.remove('active');
+    current++;
+
+    if (current >= scenes.length) {
+      clearInterval(interval);
+      return;
+    }
+
+    scenes[current].classList.add('active');
+    updateProgress();
+  }, 3500);
+}
+
+function updateProgress() {
+  const progress = document.getElementById('progressBar');
+  const percent = (current / (scenes.length - 1)) * 100;
+  progress.style.width = percent + '%';
+}
+</script>
+
+</body>
+</html>
